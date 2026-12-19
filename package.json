@@ -1,16 +1,31 @@
 {
   "name": "grandora-realty",
-  "version": "1.0.0",
-  "description": "Grandora Realty website with Express backend",
-  "license": "ISC",
-  "author": "",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Grandora Realty real estate website and CRM",
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test"
   },
   "dependencies": {
-    "express": "^4.19.2"
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@supabase/supabase-js": "^2.57.4",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2"
   },
-  "devDependencies": {}
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
 }

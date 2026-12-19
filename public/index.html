@@ -1,73 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grandora Realty | Building Trust. Creating Legacies.</title>
-<meta name="description" content="Your trusted real estate partner for finding, buying, selling and investing in the right property.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="nav">
-  <a href="#top" class="brand">GRANDORA <span>REALTY</span></a>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#properties">Properties</a>
-    <a href="#contact" class="btn small">Enquire</a>
-  </nav>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="script">Welcome to</p>
-      <h1>Grandora<br>Realty</h1>
-      <p class="tag">Building Trust. Creating Legacies.</p>
-      <p class="lead">Your trusted real estate partner for finding, buying, selling and investing in the right property.</p>
-      <div class="cta">
-        <a href="#properties" class="btn">View properties</a>
-        <a href="#contact" class="btn ghost">Talk to an advisor</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grandora Realty | Properties in Chennai</title>
+    <meta
+      name="description"
+      content="Explore Chennai homes, commercial spaces, rentals and plots. Compare listings and request a site visit with Grandora Realty."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/images/coastal-villa.webp" as="image" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/common.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#properties">Skip to properties</a>
+    <section class="hero">
+      <header class="nav wrap">
+        <a class="brand" href="#home"
+          ><img src="/mark.svg" alt="" /><span>Grandora<small>Realty</small></span></a
+        >
+        <nav id="mainLinks" aria-label="Main">
+          <a href="#home" class="current">Home</a><a href="#properties" id="browse">Properties</a
+          ><a href="#services">Services</a><a href="#contact" data-general>Contact</a>
+        </nav>
+        <div class="actions">
+          <a href="#properties" id="savedNav"
+            ><svg class="icon" aria-hidden="true"><use href="/icons.svg#heart" /></svg><span>Saved</span
+            ><b id="savedCount" hidden>0</b></a
+          >
+          <a href="#contact" class="btn" data-general
+            >Enquire now <svg class="icon" aria-hidden="true"><use href="/icons.svg#upRight" /></svg
+          ></a>
+          <button id="menu" aria-controls="mainLinks" aria-expanded="false" aria-label="Menu">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#menu" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="wrap hero-body">
+        <p class="kicker">Building trust. Creating legacies.</p>
+        <h1>Find your place<br />in <em>Chennai.</em></h1>
+        <p class="subtitle">Discover homes, commercial spaces and plots across the city.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="services" class="services">
-    <h2>What we do</h2>
-    <div class="grid5">
-      <a href="#properties" data-filter="Residential"><i>🏠</i>Residential Properties</a>
-      <a href="#properties" data-filter="Commercial"><i>🏢</i>Commercial Properties</a>
-      <a href="#properties" data-filter="Land & Plots"><i>📍</i>Land &amp; Plots</a>
-      <a href="#properties" data-filter="Rental & Lease"><i>🔑</i>Rental &amp; Lease</a>
-      <a href="#contact" data-interest="Buy & Sell Consultancy"><i>🤝</i>Buy &amp; Sell Consultancy</a>
-    </div>
-  </section>
-
-  <section id="properties" class="props">
-    <h2>Featured properties</h2>
-    <div class="filters" id="filters"></div>
-    <div class="cards" id="cards" aria-live="polite"></div>
-  </section>
-
-  <section id="contact" class="contact">
-    <h2>Tell us what you’re looking for</h2>
-    <form id="form" novalidate>
-      <input name="name" placeholder="Full name" required>
-      <input name="phone" placeholder="Phone number" required>
-      <input name="email" type="email" placeholder="Email (optional)">
-      <select name="interest">
-        <option>Residential Properties</option><option>Commercial Properties</option>
-        <option>Land & Plots</option><option>Rental & Lease</option><option>Buy & Sell Consultancy</option>
-      </select>
-      <textarea name="message" rows="4" placeholder="Budget, location, timeline…"></textarea>
-      <button class="btn" type="submit">Send enquiry</button>
-      <p id="status" role="status"></p>
-    </form>
-  </section>
-</main>
-
-<footer><strong>GRANDORA REALTY</strong> · Building Trust. Creating Legacies. · © <span id="yr"></span></footer>
-<script src="app.js"></script>
-</body>
+      <div class="wrap search-position">
+        <form class="searchbar" id="searchForm" role="search">
+          <label class="search-field"
+            ><svg class="icon" aria-hidden="true"><use href="/icons.svg#pin" /></svg
+            ><span
+              >Location<input
+                type="search"
+                id="search"
+                placeholder="Search locality or property"
+                maxlength="100"
+                autocomplete="off" /></span
+          ></label>
+          <label class="search-field"
+            ><svg class="icon" aria-hidden="true"><use href="/icons.svg#home" /></svg
+            ><span
+              >Property type
+              <select id="type">
+                <option value="All">All types</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Land &amp; Plots</option>
+                <option>Rental &amp; Lease</option>
+              </select></span
+            ><svg class="icon down" aria-hidden="true"><use href="/icons.svg#chevron" /></svg
+          ></label>
+          <div class="budget">
+            <button
+              type="button"
+              id="budgetToggle"
+              class="search-field"
+              aria-expanded="false"
+              aria-controls="pricePanel"
+            >
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#wallet" /></svg
+              ><span>Budget<span id="budgetLabel">Any budget</span></span
+              ><svg class="icon down" aria-hidden="true"><use href="/icons.svg#chevron" /></svg>
+            </button>
+            <div id="pricePanel" hidden>
+              <label
+                >Minimum price (₹)<input id="minPrice" type="number" min="0" placeholder="No minimum"
+              /></label>
+              <label
+                >Maximum price (₹)<input id="maxPrice" type="number" min="0" placeholder="No maximum"
+              /></label>
+              <div class="row">
+                <button type="button" class="text-btn" id="clearBudget">Clear</button
+                ><button type="button" class="btn dark" id="applyBudget">Apply</button>
+              </div>
+            </div>
+          </div>
+          <button class="btn dark search-btn">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#search" /></svg>Search
+            <span>properties</span>
+          </button>
+        </form>
+      </div>
+    </section>
+    <main>
+      <section id="properties" class="wrap listings">
+        <div class="section-head">
+          <div>
+            <p class="kicker" id="collection">Our collection</p>
+            <h2 id="listingTitle">Featured properties</h2>
+          </div>
+          <div class="tools">
+            <button type="button" class="text-btn" id="reset" hidden>Clear filters</button>
+            <label class="sort"
+              ><svg class="icon" aria-hidden="true"><use href="/icons.svg#sort" /></svg
+              ><select id="sort" aria-label="Sort listings">
+                <option value="featured">Featured first</option>
+                <option value="newest">Newest first</option>
+                <option value="low">Price low to high</option>
+                <option value="high">Price high to low</option></select
+              ><svg class="icon down" aria-hidden="true"><use href="/icons.svg#chevron" /></svg
+            ></label>
+          </div>
+        </div>
+        <div id="cards" class="cards" aria-live="polite"><p>Loading properties…</p></div>
+        <button id="loadMore" class="btn outline" hidden>Show more properties</button>
+        <p class="demo" data-demo hidden>
+          Local demo · Sample listings and illustrative images. Use test contact details only.
+        </p>
+      </section>
+      <section id="services" class="services">
+        <div class="wrap">
+          <p class="kicker">Our services</p>
+          <h2>How we can help</h2>
+          <div id="serviceLinks"></div>
+        </div>
+      </section>
+      <section id="contact" class="wrap contact">
+        <div>
+          <p class="kicker">Get in touch</p>
+          <h2 id="contactTitle">Talk to an advisor</h2>
+          <p class="muted" id="contactInfo">
+            Tell us what you’re looking for. Our team will contact you to discuss your options.
+          </p>
+          <div id="selected" hidden></div>
+          <p class="demo" data-demo hidden>
+            Local demo · Requests stay on this device. Use test details only.
+          </p>
+        </div>
+        <form id="enquiryForm" class="form">
+          <div class="form-row">
+            <label>Full name *<input name="name" autocomplete="name" required maxlength="80" /></label
+            ><label
+              >Phone number *<input name="phone" type="tel" autocomplete="tel" required maxlength="22"
+            /></label>
+          </div>
+          <div class="form-row">
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" /></label
+            ><label
+              >Interest<select name="interest">
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Land &amp; Plots</option>
+                <option>Rental &amp; Lease</option>
+                <option>Buy &amp; Sell Consultancy</option>
+              </select></label
+            >
+          </div>
+          <div class="form-row">
+            <label>Budget<input name="budget" maxlength="100" placeholder="e.g. ₹1.5 Cr" /></label
+            ><label>Preferred location<input name="preferred_location" maxlength="120" /></label>
+          </div>
+          <label class="check" id="visitChoice" hidden
+            ><input type="checkbox" id="wantVisit" />Request a site visit</label
+          >
+          <label id="visitField" hidden
+            >Preferred date and time (IST) *<input type="datetime-local" id="visitTime" disabled
+          /></label>
+          <label
+            >Message<textarea
+              name="message"
+              rows="3"
+              maxlength="2000"
+              placeholder="Your requirements or questions"
+            ></textarea>
+          </label>
+          <button class="btn dark" type="submit" id="send">Send enquiry</button>
+          <p id="formStatus" role="status"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <a href="#home" class="brand"
+          ><img src="/mark.svg" alt="" /><span>Grandora<small>Realty</small></span></a
+        >
+        <span>© <span id="year"></span> Grandora Realty</span><a href="/admin">Admin login</a>
+      </div>
+    </footer>
+    <aside id="dock" hidden aria-label="Property comparison">
+      <div id="choices"></div>
+      <span id="compareCount" role="status"></span> <button id="compare" class="btn">Compare</button
+      ><button class="icon-btn" id="clearCompare" aria-label="Clear comparison">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#close" /></svg>
+      </button>
+    </aside>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <button id="closeModal" class="icon-btn" aria-label="Close">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#close" /></svg>
+      </button>
+      <div id="panel"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
 </html>

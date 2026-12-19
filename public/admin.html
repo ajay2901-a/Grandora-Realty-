@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Grandora Realty | Admin</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script defer src="/common.js"></script>
+    <script defer src="/admin.js"></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <div class="nav wrap">
+        <a class="brand" href="/"
+          ><img src="/mark.svg" alt="" /><span>Grandora<small>Realty</small></span></a
+        >
+        <a href="/"
+          >View website <svg class="icon" aria-hidden="true"><use href="/icons.svg#upRight" /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="loginPanel" class="box">
+        <p class="kicker">Grandora Realty</p>
+        <h1>Admin login</h1>
+        <p class="muted">Manage listings, enquiries and visits.</p>
+        <p data-demo class="demo" hidden>
+          Local demo password <strong>grandora-demo</strong>. Use test records only.
+        </p>
+        <form id="loginForm" class="form">
+          <label
+            >Admin password<input type="password" name="password" autocomplete="current-password" required
+          /></label>
+          <button class="btn dark">Sign in</button>
+          <p id="loginStatus" role="status"></p>
+        </form>
+      </section>
+      <section id="dashboard" hidden>
+        <div class="section-head">
+          <div>
+            <p class="kicker">Grandora Realty</p>
+            <h1>Admin dashboard</h1>
+          </div>
+          <button id="logout" class="btn outline">Log out</button>
+        </div>
+        <p class="demo" data-demo hidden>Local demo · Changes stay on this device. Use test records only.</p>
+        <div class="tabs">
+          <button data-tab="listings" aria-pressed="true">Properties</button
+          ><button data-tab="customers" aria-pressed="false">Enquiries &amp; visits</button>
+        </div>
+        <section id="listings">
+          <div class="row">
+            <h2>Manage properties</h2>
+            <button id="newProperty" class="btn dark">Add property</button>
+          </div>
+          <p id="listingStatus" role="status"></p>
+          <form id="propertyForm" class="form box" hidden>
+            <h3 id="propertyFormTitle">Add property</h3>
+            <input type="hidden" name="id" />
+            <div class="form-row">
+              <label>Property title *<input name="title" maxlength="160" required /></label
+              ><label
+                >Property type<select name="type">
+                  <option>Residential</option>
+                  <option>Commercial</option>
+                  <option>Land &amp; Plots</option>
+                  <option>Rental &amp; Lease</option>
+                </select></label
+              >
+            </div>
+            <div class="form-row">
+              <label>Location *<input name="location" required maxlength="160" /></label
+              ><label
+                >Display price *<input name="price" placeholder="e.g. ₹1.5 Cr" required maxlength="80"
+              /></label>
+            </div>
+            <div class="form-row">
+              <label
+                >Numeric price for filters (₹)<input
+                  name="price_amount"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="15000000" /></label
+              ><label>Area (sq ft)<input name="area_sqft" type="number" min="0" step="0.01" /></label>
+            </div>
+            <div class="form-row">
+              <label>Bedrooms<input name="bedrooms" type="number" min="0" /></label
+              ><label>Bathrooms<input name="bathrooms" type="number" min="0" /></label>
+            </div>
+            <label>Short details<input name="details" maxlength="500" /></label
+            ><label>Full description<textarea name="description" rows="4" maxlength="5000"></textarea></label>
+            <label
+              >Photos · up to 8 JPG, PNG or WebP files, 10 MB each<input
+                id="images"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+            /></label>
+            <div id="imagePreview"></div>
+            <label class="check"><input name="featured" type="checkbox" />Featured property</label>
+            <div class="form-row">
+              <button class="btn dark" type="submit">Save property</button
+              ><button class="btn outline" type="button" id="cancelProperty">Cancel</button>
+            </div>
+            <p id="propertyStatus" role="status"></p>
+          </form>
+          <div id="adminProperties" class="admin-list"></div>
+        </section>
+        <section id="customers" hidden>
+          <div class="row">
+            <h2>Customer enquiries</h2>
+            <div class="row">
+              <button class="btn outline" id="refresh">Refresh</button
+              ><button class="btn dark" id="export" disabled>Export CSV</button>
+            </div>
+          </div>
+          <p class="muted">
+            All dates and times are in IST. Confirm visits directly with customers. Saving a change does not
+            send a notification.
+          </p>
+          <div class="row" id="customerSummary"></div>
+          <div class="crm-filters">
+            <input
+              type="search"
+              id="customerSearch"
+              placeholder="Search name, phone, property or notes"
+              aria-label="Search enquiries"
+            />
+            <select id="customerStatus" aria-label="Enquiry status">
+              <option value="">All statuses</option>
+              <option>Pending</option>
+              <option>Contacted</option>
+              <option>Converted</option>
+            </select>
+            <select id="visitFilter" aria-label="Visit status">
+              <option value="">All enquiries</option>
+              <option value="any">All site visits</option>
+              <option value="Requested">Visit requested</option>
+              <option value="Confirmed">Visit confirmed</option>
+              <option value="Completed">Visit completed</option>
+              <option value="Cancelled">Visit cancelled</option>
+            </select>
+            <select id="followFilter" aria-label="Follow-up">
+              <option value="">All follow-ups</option>
+              <option value="due">Due now</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="none">No date set</option>
+            </select>
+          </div>
+          <p id="customerStatusText" role="status"></p>
+          <div id="customerList" class="admin-list"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

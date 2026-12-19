@@ -1,4 +1,3 @@
-
 [
   {
     "id": 1,
@@ -6,7 +5,15 @@
     "type": "Residential",
     "location": "ECR, Chennai",
     "price": "₹3.8 Cr",
-    "details": "4,200 sq ft · Pool · Sea-side"
+    "details": "4,200 sq ft · Pool · Sea-side",
+    "price_amount": 38000000,
+    "area_sqft": 4200,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "images": [
+      "/images/ecr.webp"
+    ],
+    "featured": true
   },
   {
     "id": 2,
@@ -14,7 +21,15 @@
     "type": "Residential",
     "location": "OMR, Chennai",
     "price": "₹1.45 Cr",
-    "details": "1,850 sq ft · Gated community"
+    "details": "1,850 sq ft · Gated community",
+    "price_amount": 14500000,
+    "area_sqft": 1850,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "images": [
+      "/images/omr.webp"
+    ],
+    "featured": true
   },
   {
     "id": 3,
@@ -22,7 +37,15 @@
     "type": "Commercial",
     "location": "Guindy, Chennai",
     "price": "₹6.2 Cr",
-    "details": "9,000 sq ft · Fully fitted"
+    "details": "9,000 sq ft · Fully fitted",
+    "price_amount": 62000000,
+    "area_sqft": 9000,
+    "bedrooms": null,
+    "bathrooms": null,
+    "images": [
+      "/images/guindy.webp"
+    ],
+    "featured": true
   },
   {
     "id": 4,
@@ -30,7 +53,15 @@
     "type": "Commercial",
     "location": "T. Nagar, Chennai",
     "price": "₹2.9 Cr",
-    "details": "1,600 sq ft · Main road"
+    "details": "1,600 sq ft · Main road",
+    "price_amount": 29000000,
+    "area_sqft": 1600,
+    "bedrooms": null,
+    "bathrooms": null,
+    "images": [
+      "/images/t-nagar.webp"
+    ],
+    "featured": false
   },
   {
     "id": 5,
@@ -38,7 +69,15 @@
     "type": "Land & Plots",
     "location": "Sriperumbudur",
     "price": "₹48 L",
-    "details": "2,400 sq ft · East facing"
+    "details": "2,400 sq ft · East facing",
+    "price_amount": 4800000,
+    "area_sqft": 2400,
+    "bedrooms": null,
+    "bathrooms": null,
+    "images": [
+      "/images/sriperumbudur.webp"
+    ],
+    "featured": false
   },
   {
     "id": 6,
@@ -46,6 +85,14 @@
     "type": "Rental & Lease",
     "location": "Adyar, Chennai",
     "price": "₹42,000 / month",
-    "details": "1,100 sq ft · Furnished"
+    "details": "1,100 sq ft · Furnished",
+    "price_amount": 42000,
+    "area_sqft": 1100,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "images": [
+      "/images/adyar.webp"
+    ],
+    "featured": false
   }
 ]
