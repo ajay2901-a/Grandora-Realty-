@@ -84,6 +84,18 @@ test('visit creation, admin updates, follow-up clearing and retained demo data',
   assert.equal(row.admin_notes, 'Call back');
   assert.equal(row.visit_status, 'Confirmed');
 });
+test('admin can reuse UTC timestamps returned by Supabase without losing the visit time', async (t) => {
+  const { call, login } = await setup(t);
+  const { body } = await call('POST', 'enquiries', { ...lead, visit_at: future });
+  const result = await call('PATCH', 'admin/enquiries/' + body.id, {
+    visit_status: 'Confirmed',
+    visit_at: '2030-12-21T16:28:56.73+00:00',
+    follow_up_at: '2030-12-22T06:00:00+00:00',
+  }, await login());
+  assert.equal(result.status, 200);
+  assert.equal(result.body.visit_at, '2030-12-21T16:28:56.730Z');
+  assert.equal(result.body.follow_up_at, '2030-12-22T06:00:00.000Z');
+});
 test('invalid visits rejected and general enquiries work independently', async (t) => {
   const { call } = await setup(t);
   for (const patch of [
