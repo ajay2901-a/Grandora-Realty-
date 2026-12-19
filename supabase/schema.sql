@@ -15,10 +15,14 @@ create table if not exists public.enquiries (
  admin_notes text default '', created_at timestamptz not null default now()
 );
 -- Also upgrades installations created before visit requests and follow-ups.
+alter table public.properties add column if not exists is_sample boolean not null default false;
 alter table public.enquiries
  add column if not exists visit_at timestamptz,
  add column if not exists visit_status text check (visit_status in ('Requested','Confirmed','Completed','Cancelled')),
  add column if not exists follow_up_at timestamptz;
+grant select, insert, update, delete on table public.properties to service_role;
+grant select, insert, update on table public.enquiries to service_role;
+grant usage on sequence public.enquiries_id_seq,public.properties_id_seq to service_role;
 create index if not exists properties_type_idx on public.properties(type);
 create index if not exists enquiries_created_at_idx on public.enquiries(created_at desc);
 alter table public.properties enable row level security;

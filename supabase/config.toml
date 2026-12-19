@@ -1,0 +1,3 @@
+[functions.grandora-store]
+# The handler authenticates the server token before parsing any data.
+verify_jwt = false

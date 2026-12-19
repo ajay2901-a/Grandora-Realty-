@@ -1,0 +1,13 @@
+# GitHub Pages is only a forwarding address. Render serves the application.
+exclude:
+  - README.md
+  - data
+  - docs
+  - lib
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - public
+  - server.js
+  - supabase
+  - test

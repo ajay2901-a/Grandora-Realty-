@@ -57,7 +57,7 @@ function compareButton(p) {
 }
 function card(p) {
   return `<article class="card">
-    <div class="media"><button class="cover" data-open="${p.id}" aria-label="View ${esc(p.title)}">${photo(p)}<span class="badge">${esc(p.type)}</span></button>${saveButton(p)}</div>
+    <div class="media"><button class="cover" data-open="${p.id}" aria-label="View ${esc(p.title)}">${photo(p)}<span class="badge">${esc(p.type)}${p.is_sample?' · Sample':''}</span></button>${saveButton(p)}</div>
     <div class="card-body"><h3><button data-open="${p.id}">${esc(p.title)}</button></h3>
     <p class="location">${icon('pin')} ${esc(p.location)}</p>
     ${specs(p)}<div class="row price"><strong>${esc(p.price)}</strong><button class="text-btn" data-open="${p.id}">Details ${icon('arrow')}</button></div></div>
@@ -235,7 +235,8 @@ function showDetail(p) {
   panel.innerHTML = `<div id="mainPhoto">${photo(p)}${saveButton(p)}</div>
     <div class="detail-content">
     ${p.images?.length > 1 ? `<div class="thumbs">${p.images.map((_, i) => `<button aria-label="Photo ${i + 1}" data-photo="${i}">${photo(p, i)}</button>`).join('')}</div>` : ''}
-    <p class="kicker">${esc(p.type)}</p><h2 id="dialogTitle">${esc(p.title)}</h2>
+    <p class="kicker">${esc(p.type)}${p.is_sample?' · Sample listing':''}</p><h2 id="dialogTitle">${esc(p.title)}</h2>
+    ${p.is_sample?'<p class="muted">Illustrative images and details. Ask an advisor about similar properties currently available.</p>':''}
     <div class="row"><p class="location">${icon('pin')} ${esc(p.location)}</p><strong class="price">${esc(p.price)}</strong></div>
     ${specs(p)}<p class="description">${esc(p.details)}</p><p class="description">${esc(p.description)}</p>
     <div class="detail-actions"><button class="btn dark" data-visit="${p.id}">${icon('calendar')} Request visit</button>
@@ -322,7 +323,7 @@ function chooseProperty(p = null, visit = false) {
   $('#formStatus').textContent = '';
   $('#selected').hidden = !p;
   $('#selected').innerHTML = p
-    ? `<div class="row"><strong>${esc(p.title)}</strong><button class="icon-btn" aria-label="Remove property" data-general>${icon('close')}</button></div>${esc(p.location)} · ${esc(p.price)}`
+    ? `<div class="row"><strong>${esc(p.title)}</strong><button class="icon-btn" aria-label="Remove property" data-general>${icon('close')}</button></div>${esc(p.location)} · ${esc(p.price)}${p.is_sample?'<p>Sample listing. An advisor can suggest available alternatives.</p>':''}`
     : '';
   if (p) enquiryForm.elements.interest.value = p.type;
   $('#visitChoice').hidden = !p;

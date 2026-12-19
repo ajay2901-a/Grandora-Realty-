@@ -180,11 +180,14 @@ function start(env, demo) {
       () => console.log('Grandora demo at http://127.0.0.1:' + port + ' (sample data only)'),
     );
   }
-  const missing = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'ADMIN_PASSWORD', 'JWT_SECRET'].filter(
+  const dbCredential = env.GRANDORA_STORE_TOKEN ? 'GRANDORA_STORE_TOKEN' : 'SUPABASE_SERVICE_ROLE_KEY';
+  const missing = ['SUPABASE_URL', dbCredential, 'ADMIN_PASSWORD', 'JWT_SECRET'].filter(
     (key) => !env[key] || /^(https:\/\/)?(YOUR_|CHANGE_TO_)/i.test(env[key]),
   );
   if (missing.length)
     throw Error('Configure ' + missing.join(', ') + ', or run npm run demo for a local preview.');
+  if (env.GRANDORA_STORE_TOKEN && !/^[\w-]{48}$/.test(env.GRANDORA_STORE_TOKEN))
+    throw Error('Invalid Grandora store token.');
   if (env.JWT_SECRET.length < 32 || env.ADMIN_PASSWORD.length < 12 || env.ADMIN_PASSWORD === env.JWT_SECRET)
     throw Error('Choose a unique admin password (12+ characters) and separate JWT secret (32+ characters).');
   return createApp({

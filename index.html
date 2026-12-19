@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grandora Realty | Chennai</title>
+    <link rel="canonical" href="https://grandora-realty.onrender.com/">
+    <script>
+      const target = new URL('https://grandora-realty.onrender.com/');
+      const property = new URLSearchParams(location.search).get('property');
+      if (property && /^\d+$/.test(property)) target.searchParams.set('property', property);
+      target.hash = location.hash;
+      location.replace(target);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://grandora-realty.onrender.com/"></noscript>
+  </head>
+  <body><a href="https://grandora-realty.onrender.com/">Open Grandora Realty</a></body>
+</html>

@@ -79,7 +79,7 @@ async function loadProperties() {
         .map(
           (p) => `<article class="admin-row">
       <div>${p.images?.[0] ? `<img alt="" src="${esc(p.images[0])}">` : ''}
-      <div><strong>${esc(p.title)}</strong><p class="muted">${esc(p.location)} · ${esc(p.price)}</p></div></div>
+      <div><strong>${esc(p.title)}</strong>${p.is_sample?' <span class="pill">Sample</span>':''}<p class="muted">${esc(p.location)} · ${esc(p.price)}</p></div></div>
       <div><a class="text-btn" target="_blank" rel="noopener" href="/?property=${p.id}">View</a>
       <button class="text-btn" data-edit="${p.id}">Edit</button><button class="text-btn danger" data-delete="${p.id}">Delete</button></div>
       </article>`,
@@ -184,6 +184,7 @@ propertyForm.onsubmit = async (e) => {
     id = data.id;
   delete data.id;
   data.featured = propertyForm.elements.featured.checked;
+  data.is_sample = propertyForm.elements.is_sample.checked;
   $('#propertyStatus').textContent = 'Saving property…';
   $('#listings').inert = true;
   try {
