@@ -1,6 +1,6 @@
 # Grandora Realty
 
-A Chennai property website and admin dashboard built with Express, plain JavaScript, PostgreSQL and Supabase Storage.
+A Vellore property website and admin dashboard built with Express, plain JavaScript, PostgreSQL and Supabase Storage.
 
 [Website](https://grandora-realty.onrender.com/) · [Admin dashboard](https://grandora-realty.onrender.com/admin)
 

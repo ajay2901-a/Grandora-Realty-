@@ -313,7 +313,7 @@ function visitMode() {
   $('#visitTime').min = inChennai(new Date(Date.now() + 60000).toISOString());
   $('#contactTitle').textContent = visit ? 'Request a site visit' : 'Talk to an advisor';
   $('#contactInfo').textContent = visit
-    ? 'Choose a preferred time in Chennai. An advisor will contact you to confirm availability.'
+    ? 'Choose a time for your visit in Vellore. An advisor will contact you to confirm availability.'
     : 'Tell us what you’re looking for. Our team will contact you to discuss your options.';
   $('#send').textContent = visit ? 'Request visit' : 'Send enquiry';
 }

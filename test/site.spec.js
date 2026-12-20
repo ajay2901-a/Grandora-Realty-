@@ -19,6 +19,9 @@ async function login(page) {
   await expect(page.locator('.admin-row')).toHaveCount(6);
 }
 test('search, save, compare across filters and reopen a property link', async ({ page }) => {
+  await expect(page).toHaveTitle('Grandora Realty | Properties in Vellore');
+  await expect(page.locator('h1')).toContainText('Vellore');
+  await expect(page.locator('.card .location').filter({ hasText: 'Vellore' })).toHaveCount(6);
   await expect(page.locator('body')).toHaveJSProperty('scrollWidth', page.viewportSize().width);
   await page.locator('[data-save="1"]').click();
   await page.locator('[data-pick="1"]').click();

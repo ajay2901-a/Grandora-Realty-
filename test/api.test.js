@@ -27,7 +27,7 @@ test('live startup rejects placeholders and production demo mode', () => {
 });
 test('title, locality, type, numeric budget and invalid filters', async (t) => {
   const { call } = await setup(t);
-  const matches = await call('GET', 'properties?type=Residential&q=chennai&maxPrice=15000000');
+  const matches = await call('GET', 'properties?type=Residential&q=vellore&maxPrice=15000000');
   assert.deepEqual(
     matches.body.map((p) => p.id),
     [2],
@@ -116,7 +116,7 @@ test('create, edit and remove listings without deleting their enquiries', async 
   const listing = {
     title: 'Test',
     type: 'Residential',
-    location: 'Chennai',
+    location: 'Vellore',
     price: '₹1 Cr',
     price_amount: 10000000,
   };
